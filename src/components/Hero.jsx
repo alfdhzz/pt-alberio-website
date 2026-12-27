@@ -47,7 +47,7 @@ export default function Hero() {
       {/* Main Hero Content */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-32 pb-16 sm:pt-40 sm:pb-24 my-auto">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-red-400 tracking-wide mb-4">
+          <p className="text-sm font-bold text-brand-red tracking-wide mb-4">
             PT. Alberio Pratama Abadi — Bekasi, Jawa Barat
           </p>
 

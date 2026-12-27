@@ -68,7 +68,7 @@ export default function Footer() {
             <h3 className="text-white font-semibold text-sm mb-4">Kontak &amp; Workshop</h3>
             <ul className="space-y-3.5 text-sm text-slate-400">
               <li className="flex items-start gap-3">
-                <Phone size={15} className="text-red-400 mt-1 shrink-0" />
+                <Phone size={15} className="text-brand-red mt-1 shrink-0" />
                 <div>
                   <a href="tel:+6287781133382" className="hover:text-white transition-colors block">
                     +62 877-8113-3382 (WhatsApp)
@@ -77,7 +77,7 @@ export default function Footer() {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail size={15} className="text-red-400 mt-1 shrink-0" />
+                <Mail size={15} className="text-brand-red mt-1 shrink-0" />
                 <a
                   href={companyInfo.emailLink}
                   target="_blank"
@@ -88,7 +88,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin size={15} className="text-red-400 mt-1 shrink-0" />
+                <MapPin size={15} className="text-brand-red mt-1 shrink-0" />
                 <a
                   href={companyInfo.mapsLink}
                   target="_blank"
