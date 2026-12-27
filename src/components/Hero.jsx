@@ -1,123 +1,113 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, Zap, Shield, Award, Download } from 'lucide-react';
+'use client';
 
+import { Download, MessageSquare } from 'lucide-react';
+import { companyInfo } from '@/data/siteData';
 
+const keyMetrics = [
+  { value: '10+ Tahun', label: 'Pengalaman manufaktur sejak 2014' },
+  { value: '500+', label: 'Mitra industri & kontraktor' },
+  { value: '1.000+', label: 'Unit mesin & proyek terselesaikan' },
+  { value: 'Seluruh Indonesia', label: 'Pengiriman dari Bekasi ke seluruh Nusantara' },
+];
 
 export default function Hero() {
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    setTimeout(() => setLoaded(true), 100);
-  }, []);
-
   const scrollTo = (href) => {
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-bg-primary [transform:translate3d(0,0,0)] [backface-visibility:hidden]">
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen py-20">
-          {/* Left */}
-          <div className={`space-y-8 transition-all duration-1000 [transform:translate3d(0,0,0)] ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
-            <div className="inline-flex items-start sm:items-center gap-2 bg-[#c0000c]/10 border border-[#c0000c]/30 rounded-2xl sm:rounded-full px-3 py-2 sm:px-4 sm:py-2">
-              <Zap size={14} className="text-[#c0000c] shrink-0 mt-0.5 sm:mt-0" />
-              <span className="text-text-primary text-[10px] sm:text-xs font-semibold tracking-widest uppercase leading-snug">
-                Specialist Roll Forming & Cutting Laser
-              </span>
-            </div>
+    <section
+      id="home"
+      className="relative min-h-[88vh] flex flex-col justify-between bg-[#0f141a] text-white overflow-hidden"
+    >
+      {/* Full-bleed Industrial Roll Forming & Laser Cutting Wallpaper */}
+      <img
+        src="/images/hero-wallpaper.jpg"
+        alt="Lini produksi mesin roll forming dan cutting laser PT Alberio Pratama Abadi"
+        className="absolute inset-0 w-full h-full object-cover object-center"
+      />
 
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.1] sm:leading-none">
-              <span className="text-text-primary">ALBERIO</span>
-              <br />
-              <span className="text-gradient">PRATAMA</span>
-              <br />
-              <span className="text-text-primary text-3xl sm:text-4xl lg:text-5xl font-bold tracking-widest">ABADI</span>
-            </h1>
+      {/* Directional architectural scrim for clean text legibility while showcasing the machinery */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(11,15,20,0.94) 0%, rgba(11,15,20,0.82) 45%, rgba(11,15,20,0.38) 100%)',
+        }}
+      />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(11,15,20,0.55) 0%, transparent 25%, rgba(11,15,20,0.88) 100%)',
+        }}
+      />
 
-            <p className="text-text-secondary text-base sm:text-lg leading-relaxed max-w-lg">
-              Kami adalah perusahaan terdepan dalam industri manufaktur baja,
-              menghadirkan solusi <strong className="text-text-primary">Roll Forming</strong> dan{' '}
-              <strong className="text-text-primary">Cutting Laser</strong> berteknologi tinggi untuk kebutuhan industri Anda.
-            </p>
+      {/* Main Hero Content */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-32 pb-16 sm:pt-40 sm:pb-24 my-auto">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold text-red-400 tracking-wide mb-4">
+            PT. Alberio Pratama Abadi — Bekasi, Jawa Barat
+          </p>
 
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 w-full">
-              <button
-                onClick={() => scrollTo('#services')}
-                className="btn-red text-white font-bold px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl flex items-center justify-center gap-2 group cursor-pointer w-full sm:w-auto"
-              >
-                <span>Lihat Layanan</span>
-                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform duration-300" />
-              </button>
-              <button
-                onClick={() => scrollTo('#contact')}
-                className="bg-glass text-text-primary font-bold px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl hover:border-[#c0000c]/40 transition-all duration-300 cursor-pointer w-full sm:w-auto text-center"
-              >
-                Konsultasi Gratis
-              </button>
-              <a
-                href="/documents/Company-Profile.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-glass text-[#c0000c] border border-[#c0000c]/30 font-bold px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl hover:bg-[#c0000c]/10 transition-all duration-300 cursor-pointer w-full sm:w-auto flex items-center justify-center gap-2"
-              >
-                <Download size={18} />
-                <span>Company Profile</span>
-              </a>
-            </div>
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.02em] leading-[1.18] text-white mb-6">
+            Produsen Mesin Roll Forming &amp; Jasa Cutting Laser Presisi
+          </h1>
 
-            {/* Trust Badges */}
-            <div className="flex items-center gap-6 pt-4">
-              {[
-                { icon: Shield, label: 'Bergaransi' },
-                { icon: Award, label: 'Berpengalaman' },
-                { icon: Zap, label: 'Teknologi Modern' },
-              ].map(({ icon: Icon, label }) => (
-                <div key={label} className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#c0000c]/10 flex items-center justify-center">
-                    <Icon size={14} className="text-[#c0000c]" />
-                  </div>
-                  <span className="text-text-secondary text-xs font-medium">{label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mb-9">
+            Kami merancang dan memproduksi mesin baja ringan, mesin tekuk dan potong plat, serta
+            layanan laser cutting presisi untuk pabrik, distributor, dan proyek konstruksi di
+            seluruh Indonesia.
+          </p>
 
-          {/* Right - Visual */}
-          <div className={`relative flex items-center justify-center transition-all duration-1000 delay-300 ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
-            {/* Glowing Background Blobs */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 lg:w-96 lg:h-96 rounded-full bg-[radial-gradient(circle,rgba(192,0,12,0.22)_0%,transparent_70%)] animate-pulse pointer-events-none"></div>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/4 -translate-y-3/4 w-48 h-48 lg:w-72 lg:h-72 rounded-full bg-[radial-gradient(circle,rgba(224,0,16,0.18)_0%,transparent_70%)] animate-pulse pointer-events-none" style={{ animationDelay: '1s' }}></div>
+          {/* Primary Actions */}
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
+            <button
+              onClick={() => scrollTo('#products')}
+              className="bg-brand-red hover:bg-brand-red-hover text-white font-semibold px-6 py-3.5 rounded-md transition-colors cursor-pointer text-sm sm:text-base text-center"
+            >
+              Lihat Katalog Mesin
+            </button>
 
-            {/* Center logo container */}
-            <div className="relative z-10 animate-float">
-              <img 
-                src="/LogoPT.jpeg" 
-                alt="Logo PT Alberio Pratama Abadi" 
-                className="w-56 h-56 lg:w-72 lg:h-72 object-contain rounded-3xl bg-white shadow-[0_20px_50px_rgba(192,0,12,0.15)] border border-border-color"
-              />
+            <a
+              href={companyInfo.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/10 hover:bg-white/18 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-md transition-colors text-sm sm:text-base flex items-center justify-center gap-2"
+            >
+              <MessageSquare size={17} />
+              <span>Konsultasi Gratis</span>
+            </a>
 
-              {/* Floating badges */}
-              <div className="absolute -top-6 -right-6 bg-white border border-border-color rounded-2xl px-5 py-3 shadow-md">
-                <p className="text-[#c0000c] font-black text-xl leading-none">10+</p>
-                <p className="text-text-secondary text-xs font-medium mt-1">Tahun</p>
-              </div>
-              <div className="absolute -bottom-4 -left-6 bg-white border border-border-color rounded-2xl px-5 py-3 shadow-md">
-                <p className="text-[#c0000c] font-black text-xl leading-none">500+</p>
-                <p className="text-text-secondary text-xs font-medium mt-1">Proyek Selesai</p>
-              </div>
-            </div>
+            <a
+              href={companyInfo.companyProfilePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-transparent hover:bg-white/10 border border-white/20 text-slate-100 font-medium px-5 py-3.5 rounded-md transition-colors text-sm sm:text-base flex items-center justify-center gap-2"
+            >
+              <Download size={17} />
+              <span>Company Profile</span>
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer" onClick={() => scrollTo('#about')}>
-        <span className="text-text-secondary text-xs tracking-widest uppercase">Scroll</span>
-        <div className="w-6 h-10 border-2 border-border-color rounded-full flex items-start justify-center p-1">
-          <div className="w-1 h-3 bg-[#c0000c] rounded-full animate-bounce"></div>
+      {/* Bottom Grounded Specification Strip */}
+      <div className="relative z-10 border-t border-white/12 bg-[#0b0f14]/75 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            {keyMetrics.map((metric) => (
+              <div key={metric.label} className="border-l-2 border-brand-red pl-4">
+                <p className="text-lg sm:text-xl font-bold text-white tabular-nums leading-snug">
+                  {metric.value}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-300 mt-0.5 leading-snug">
+                  {metric.label}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

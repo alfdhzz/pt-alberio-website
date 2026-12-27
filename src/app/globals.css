@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface-base: #f8f9fa;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f1f4f8;
+  --ink-primary: #0f141a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --line-hairline: #e2e8f0;
+  --brand-red: #c0000c;
+  --brand-red-hover: #9e000a;
+}
+
+.dark {
+  --surface-base: #0d1117;
+  --surface-elevated: #141a22;
+  --surface-subtle: #1a222c;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #94a3b8;
+  --ink-muted: #64748b;
+  --line-hairline: #232d3b;
+  --brand-red: #d41420;
+  --brand-red-hover: #b50f19;
+}
+
+@theme inline {
+  --color-surface-base: var(--surface-base);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-line-hairline: var(--line-hairline);
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-hover: var(--brand-red-hover);
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-base);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    top: 0px !important;
+    position: static !important;
+  }
+}
+
+/* Marquee animation for client strip */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Google Translate cleanup for iOS Safari & desktop */
+iframe.skiptranslate,
+iframe[class*="skiptranslate"],
+iframe[id*=":container"],
+iframe[id^=":"],
+iframe[src*="translate.google"],
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip-skiptranslate,
+.goog-te-spinner-pos,
+div[class*="VIpgJd"],
+span[class*="VIpgJd"],
+iframe[class*="VIpgJd"],
+[class*="VIpgJd-ZVi9C"],
+[class*="VIpgJd-yAWNEb"],
+#google_translate_element {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  border: none !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}

@@ -1,182 +1,140 @@
-import { Mail, MapPin, MessageSquare } from 'lucide-react';
+import { Mail, MapPin, MessageSquare, ExternalLink } from 'lucide-react';
+import { companyInfo } from '@/data/siteData';
+
+const officialChannels = [
+  {
+    label: 'WhatsApp Sales & Konsultasi',
+    value: companyInfo.whatsappDisplay,
+    href: companyInfo.whatsappLink,
+    icon: MessageSquare,
+  },
+  {
+    label: 'Email Resmi',
+    value: companyInfo.email,
+    href: companyInfo.emailLink,
+    icon: Mail,
+  },
+  {
+    label: 'Lokasi Workshop (Google Maps)',
+    value: 'Jl. Citra 1 No. 13, Mangunjaya, Tambun Selatan, Bekasi',
+    href: companyInfo.mapsLink,
+    icon: MapPin,
+  },
+];
+
+const socialChannels = [
+  { label: 'Instagram Perusahaan', handle: '@alberio_pratama_abadi', href: 'https://www.instagram.com/alberio_pratama_abadi' },
+  { label: 'TikTok', handle: '@alberiopratamaabadi', href: 'https://www.tiktok.com/@alberiopratamaabadi' },
+  { label: 'YouTube', handle: '@mesinbajaringan_82', href: 'https://www.youtube.com/@mesinbajaringan_82' },
+  { label: 'Instagram Pemilik (Bagus Yudhistiro)', handle: '@mesinbajaringan_82', href: 'https://www.instagram.com/mesinbajaringan_82' },
+  { label: 'Facebook Pemilik', handle: 'Bagus Yudhistiro', href: 'https://www.facebook.com/profile.php?id=100009523002805' },
+];
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 bg-bg-secondary relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#c0000c]/3 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="section-line"></div>
-            <span className="text-[#c0000c] text-sm font-semibold tracking-widest uppercase">Kontak</span>
-            <div className="section-line"></div>
+    <section id="contact" className="bg-surface-base">
+      {/* Dark Industrial Wallpaper CTA Band */}
+      <div className="relative overflow-hidden bg-[#0f141a] text-white">
+        <img
+          src="/images/hero-wallpaper.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(15,20,26,0.95) 0%, rgba(15,20,26,0.82) 100%)',
+          }}
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-white">
+              Siap berdiskusi mengenai spesifikasi mesin pabrik Anda?
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300 mt-2 leading-relaxed">
+              Jadwalkan kunjungan langsung ke workshop kami di Bekasi atau konsultasikan kebutuhan
+              kapasitas produksi Anda melalui WhatsApp.
+            </p>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-black text-text-primary">
-            Hubungi
-            <span className="text-gradient"> Kami</span>
+          <a
+            href={companyInfo.whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-brand-red hover:bg-brand-red-hover text-white font-semibold px-6 py-3.5 rounded-md transition-colors text-sm sm:text-base shrink-0 text-center"
+          >
+            Chat via WhatsApp
+          </a>
+        </div>
+      </div>
+
+      {/* Contact Directory */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="max-w-2xl mb-12">
+          <p className="text-sm font-semibold text-brand-red mb-2">Kontak &amp; Kanal Resmi</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.015em] leading-[1.22] text-ink-primary">
+            Hubungi Tim PT. Alberio Pratama Abadi
           </h2>
-          <p className="text-text-secondary mt-4 max-w-xl mx-auto leading-relaxed">
-            Pilih salah satu metode di bawah ini untuk terhubung dengan kami. Kami siap melayani kebutuhan Anda.
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
+          {officialChannels.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-surface-elevated border border-line-hairline hover:border-brand-red/50 rounded-xl p-6 transition-colors group flex flex-col justify-between gap-4"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-lg bg-brand-red/10 text-brand-red flex items-center justify-center">
+                    <Icon size={20} />
+                  </div>
+                  <ExternalLink
+                    size={16}
+                    className="text-ink-muted group-hover:text-brand-red transition-colors"
+                  />
+                </div>
+                <div>
+                  <p className="text-xs font-medium text-ink-secondary mb-1">{item.label}</p>
+                  <p className="text-base font-bold text-ink-primary group-hover:text-brand-red transition-colors break-words">
+                    {item.value}
+                  </p>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Social Media Links */}
+        <div className="bg-surface-elevated border border-line-hairline rounded-xl p-6 sm:p-8">
+          <p className="text-sm font-bold text-ink-primary mb-5">
+            Media Sosial Perusahaan &amp; Pemilik
           </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* WhatsApp Card */}
-          <a
-            href="https://wa.me/6287781133382?text=Halo, saya ingin bertanya tentang layanan PT Alberio Pratama Abadi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-glass border border-border-color rounded-3xl p-8 flex items-center gap-6 hover:bg-[#111111]/5 dark:hover:bg-[#ffffff]/5 hover:border-[#25D366]/50 transition-all duration-300 group cursor-pointer"
-          >
-            <div className="w-16 h-16 rounded-2xl bg-[#25D366]/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-              <MessageSquare size={28} className="text-[#25D366]" />
-            </div>
-            <div>
-              <p className="text-text-secondary text-sm mb-1">Chat via WhatsApp</p>
-              <p className="text-text-primary font-bold text-lg group-hover:text-[#25D366] transition-colors duration-300">0877-8113-3382</p>
-            </div>
-          </a>
-
-          {/* Email Card */}
-          <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=alberiopratamaabadi@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-glass border border-border-color rounded-3xl p-8 flex items-center gap-6 hover:bg-[#111111]/5 dark:hover:bg-[#ffffff]/5 hover:border-[#c0000c]/50 transition-all duration-300 group cursor-pointer"
-          >
-            <div className="w-16 h-16 rounded-2xl bg-[#c0000c]/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-              <Mail size={28} className="text-[#c0000c]" />
-            </div>
-            <div>
-              <p className="text-text-secondary text-sm mb-1">Kirim Email</p>
-              <p className="text-text-primary font-bold text-lg group-hover:text-[#c0000c] transition-colors duration-300 break-all">alberiopratamaabadi@gmail.com</p>
-            </div>
-          </a>
-
-          {/* TikTok Card */}
-          <a
-            href="https://www.tiktok.com/@alberiopratamaabadi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-glass border border-border-color rounded-3xl p-8 flex items-center gap-6 transition-all duration-300 group cursor-pointer"
-          >
-            <div 
-              className="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300"
-              style={{ backgroundColor: 'var(--border-color)' }}
-            >
-              <svg className="w-7 h-7 text-text-primary" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-              </svg>
-            </div>
-            <div>
-              <p className="text-text-secondary text-sm mb-1">TikTok</p>
-              <p className="text-text-primary font-bold text-lg transition-colors duration-300">@alberiopratamaabadi</p>
-            </div>
-          </a>
-
-          {/* Instagram Card */}
-          <a
-            href="https://www.instagram.com/alberio_pratama_abadi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-glass border border-border-color rounded-3xl p-8 flex items-center gap-6 hover:bg-[#111111]/5 dark:hover:bg-[#ffffff]/5 hover:border-[#E1306C]/50 transition-all duration-300 group cursor-pointer"
-          >
-            <div className="w-16 h-16 rounded-2xl bg-[#E1306C]/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-              <svg className="w-7 h-7 text-[#E1306C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-              </svg>
-            </div>
-            <div>
-              <p className="text-text-secondary text-sm mb-1">Instagram</p>
-              <p className="text-text-primary font-bold text-lg group-hover:text-[#E1306C] transition-colors duration-300">@alberio_pratama_abadi</p>
-            </div>
-          </a>
-
-          {/* YouTube Card */}
-          <a
-            href="https://www.youtube.com/@mesinbajaringan_82"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-glass border border-border-color rounded-3xl p-8 flex items-center gap-6 hover:bg-[#111111]/5 dark:hover:bg-[#ffffff]/5 hover:border-[#FF0000]/50 transition-all duration-300 group cursor-pointer"
-          >
-            <div className="w-16 h-16 rounded-2xl bg-[#FF0000]/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-              <svg className="w-7 h-7 text-[#FF0000]" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-            </div>
-            <div>
-              <p className="text-text-secondary text-sm mb-1">YouTube Channel</p>
-              <p className="text-text-primary font-bold text-lg group-hover:text-[#FF0000] transition-colors duration-300">@mesinbajaringan_82</p>
-            </div>
-          </a>
-
-          {/* Google Maps Card */}
-          <a
-            href="https://maps.app.goo.gl/L3QvyYxLyuvXK9V9A"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-glass border border-border-color rounded-3xl p-8 flex items-center gap-6 hover:bg-[#111111]/5 dark:hover:bg-[#ffffff]/5 hover:border-[#4285F4]/50 transition-all duration-300 group cursor-pointer"
-          >
-            <div className="w-16 h-16 rounded-2xl bg-[#4285F4]/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-              <MapPin size={28} className="text-[#4285F4]" />
-            </div>
-            <div>
-              <p className="text-text-secondary text-sm mb-1">Google Maps</p>
-              <p className="text-text-primary font-bold text-sm leading-snug group-hover:text-[#4285F4] transition-colors duration-300">
-                Jl. Citra 1 No.13, Mangunjaya,<br/>Kec. Tambun Sel., Kab. Bekasi
-              </p>
-            </div>
-          </a>
-        </div>
-
-        {/* Owner Social Media */}
-        <div className="mt-12">
-          <div className="text-center mb-8">
-            <p className="text-text-secondary text-sm font-semibold tracking-widest uppercase">Sosial Media Pemilik</p>
-            <p className="text-text-primary font-bold text-xl mt-1">Bagus Yudhistiro</p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
-            {/* Owner Facebook */}
-            <a
-              href="https://www.facebook.com/profile.php?id=100009523002805"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-glass border border-border-color rounded-3xl p-6 flex items-center gap-5 hover:bg-[#111111]/5 dark:hover:bg-[#ffffff]/5 hover:border-[#1877F2]/50 transition-all duration-300 group cursor-pointer"
-            >
-              <div className="w-14 h-14 rounded-2xl bg-[#1877F2]/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                <svg className="w-7 h-7 text-[#1877F2]" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                </svg>
-              </div>
-              <div>
-                <p className="text-text-secondary text-sm mb-1">Facebook</p>
-                <p className="text-text-primary font-bold text-base group-hover:text-[#1877F2] transition-colors duration-300">Bagus Yudhistiro</p>
-              </div>
-            </a>
-
-            {/* Owner Instagram */}
-            <a
-              href="https://www.instagram.com/mesinbajaringan_82"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-glass border border-border-color rounded-3xl p-6 flex items-center gap-5 hover:bg-[#111111]/5 dark:hover:bg-[#ffffff]/5 hover:border-[#E1306C]/50 transition-all duration-300 group cursor-pointer"
-            >
-              <div className="w-14 h-14 rounded-2xl bg-[#E1306C]/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                <svg className="w-7 h-7 text-[#E1306C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-                </svg>
-              </div>
-              <div>
-                <p className="text-text-secondary text-sm mb-1">Instagram Pemilik</p>
-                <p className="text-text-primary font-bold text-base group-hover:text-[#E1306C] transition-colors duration-300">@mesinbajaringan_82</p>
-              </div>
-            </a>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {socialChannels.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-4 rounded-lg border border-line-hairline hover:border-brand-red/40 bg-surface-base transition-colors group"
+              >
+                <div>
+                  <p className="text-xs text-ink-secondary">{social.label}</p>
+                  <p className="text-sm font-bold text-ink-primary group-hover:text-brand-red transition-colors mt-0.5">
+                    {social.handle}
+                  </p>
+                </div>
+                <ExternalLink
+                  size={15}
+                  className="text-ink-muted group-hover:text-brand-red shrink-0 transition-colors"
+                />
+              </a>
+            ))}
           </div>
         </div>
       </div>

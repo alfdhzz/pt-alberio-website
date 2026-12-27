@@ -1,4 +1,17 @@
-import { Phone, Mail, MapPin, Camera, Globe, MessageCircle } from 'lucide-react';
+'use client';
+
+import { Phone, Mail, MapPin } from 'lucide-react';
+import { companyInfo } from '@/data/siteData';
+
+const quickLinks = [
+  { href: '#home', label: 'Beranda' },
+  { href: '#about', label: 'Tentang Perusahaan' },
+  { href: '#services', label: 'Layanan' },
+  { href: '#products', label: 'Katalog Mesin' },
+  { href: '#calculator', label: 'Kalkulator HPP & BEP' },
+  { href: '#deliveries', label: 'Bukti Pengiriman' },
+  { href: '#contact', label: 'Kontak' },
+];
 
 export default function Footer() {
   const scrollTo = (href) => {
@@ -7,60 +20,43 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-bg-secondary border-t border-border-color pt-16 pb-8 relative overflow-hidden">
-      {/* Red top accent */}
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#c0000c] to-transparent"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
+    <footer className="bg-[#0f141a] text-slate-300 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          {/* Brand Column */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="flex items-center gap-3">
+              <img
+                src="/LogoPT.jpeg"
+                alt="Logo PT Alberio Pratama Abadi"
+                className="w-11 h-11 rounded-md object-contain bg-white p-0.5 shrink-0"
+              />
               <div>
-                <p className="text-text-primary font-black text-lg leading-none">PT. ALBERIO PRATAMA ABADI</p>
-                <p className="text-[#c0000c] text-xs tracking-widest mt-1">SPECIALIST ROLL FORMING & CUTTING LASER</p>
+                <p className="text-white font-bold text-base leading-tight">
+                  {companyInfo.name}
+                </p>
+                <p className="text-xs text-slate-400 mt-0.5">{companyInfo.tagline}</p>
               </div>
             </div>
-            <p className="text-text-secondary text-sm leading-relaxed max-w-xs mb-6">
-              Solusi manufaktur baja terpercaya dengan teknologi roll forming dan cutting laser terkini.
-              Melayani seluruh Indonesia sejak 2014.
+            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
+              Produsen mesin roll forming baja ringan, mesin fabrikasi plat, dan layanan cutting
+              laser presisi tinggi. Melayani pengiriman dan instalasi ke seluruh Indonesia sejak
+              2014.
             </p>
-            <div className="flex items-center gap-3">
-              {[
-                { icon: Camera, href: '#', label: 'Instagram' },
-                { icon: MessageCircle, href: '#', label: 'Twitter' },
-                { icon: Globe, href: '#', label: 'LinkedIn' },
-              ].map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-9 h-9 bg-white/5 border border-border-color rounded-lg flex items-center justify-center hover:bg-[#c0000c]/20 hover:border-[#c0000c]/30 transition-all duration-300 text-text-secondary hover:text-[#c0000c]"
-                >
-                  <Icon size={16} />
-                </a>
-              ))}
-            </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-text-primary font-bold text-sm mb-5 tracking-wide">Navigasi</h4>
-            <ul className="space-y-3">
-              {[
-                { href: '#home', label: 'Beranda' },
-                { href: '#about', label: 'Tentang Kami' },
-                { href: '#services', label: 'Layanan' },
-                { href: '#products', label: 'Produk' },
-                { href: '#contact', label: 'Kontak' },
-              ].map(({ href, label }) => (
-                <li key={href}>
+          {/* Navigation */}
+          <div className="lg:col-span-3">
+            <h3 className="text-white font-semibold text-sm mb-4">Navigasi</h3>
+            <ul className="space-y-2.5">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
                   <button
-                    onClick={() => scrollTo(href)}
-                    className="text-text-secondary hover:text-[#c0000c] text-sm transition-colors duration-300 flex items-center gap-2 group cursor-pointer"
+                    type="button"
+                    onClick={() => scrollTo(link.href)}
+                    className="text-sm text-slate-400 hover:text-white transition-colors cursor-pointer"
                   >
-                    <div className="w-1 h-1 bg-[#c0000c] rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                    {label}
+                    {link.label}
                   </button>
                 </li>
               ))}
@@ -68,42 +64,47 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
-            <h4 className="text-text-primary font-bold text-sm mb-5 tracking-wide">Kontak</h4>
-            <ul className="space-y-4">
+          <div className="lg:col-span-4">
+            <h3 className="text-white font-semibold text-sm mb-4">Kontak &amp; Workshop</h3>
+            <ul className="space-y-3.5 text-sm text-slate-400">
               <li className="flex items-start gap-3">
-                <Phone size={14} className="text-[#c0000c] mt-0.5 shrink-0" />
-                <a href="tel:+6287781133382" className="text-text-secondary text-sm hover:text-[#c0000c] transition-colors">+62 877-8113-3382</a>
+                <Phone size={15} className="text-red-400 mt-1 shrink-0" />
+                <div>
+                  <a href="tel:+6287781133382" className="hover:text-white transition-colors block">
+                    +62 877-8113-3382 (WhatsApp)
+                  </a>
+                  <span className="text-xs text-slate-500">{companyInfo.phoneDisplay} (Kantor)</span>
+                </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail size={14} className="text-[#c0000c] mt-0.5 shrink-0" />
-                <a 
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=alberiopratamaabadi@gmail.com" 
+                <Mail size={15} className="text-red-400 mt-1 shrink-0" />
+                <a
+                  href={companyInfo.emailLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-text-secondary text-sm hover:text-[#c0000c] transition-colors break-all"
+                  className="hover:text-white transition-colors break-all"
                 >
-                  alberiopratamaabadi@gmail.com
+                  {companyInfo.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin size={14} className="text-[#c0000c] mt-0.5 shrink-0" />
-                <a href="https://maps.app.goo.gl/L3QvyYxLyuvXK9V9A" target="_blank" rel="noopener noreferrer" className="text-text-secondary text-sm hover:text-[#c0000c] transition-colors">Jl. Citra 1 No.13, Mangunjaya, Kec. Tambun Sel., Kabupaten Bekasi, Jawa Barat 17510</a>
+                <MapPin size={15} className="text-red-400 mt-1 shrink-0" />
+                <a
+                  href={companyInfo.mapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors leading-relaxed"
+                >
+                  {companyInfo.address}
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-border-color flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-text-secondary text-xs text-center">
-            © 2024 PT Alberio Pratama Abadi. All rights reserved.
-          </p>
-          <div className="flex items-center gap-4">
-            <span className="text-text-secondary text-xs hover:text-text-secondary cursor-pointer transition-colors">Kebijakan Privasi</span>
-            <span className="text-gray-700">·</span>
-            <span className="text-text-secondary text-xs hover:text-text-secondary cursor-pointer transition-colors">Syarat & Ketentuan</span>
-          </div>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <p>© {new Date().getFullYear()} {companyInfo.name}. Seluruh hak cipta dilindungi.</p>
+          <p>NIB: {companyInfo.nib} — Bekasi, Jawa Barat</p>
         </div>
       </div>
     </footer>
