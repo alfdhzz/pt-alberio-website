@@ -35,7 +35,8 @@
   --color-line-hairline: var(--line-hairline);
   --color-brand-red: var(--brand-red);
   --color-brand-red-hover: var(--brand-red-hover);
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-body), "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), "Archivo", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -45,15 +46,23 @@
   }
 
   body {
-    font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-family: var(--font-body), "Source Sans 3", system-ui, -apple-system, sans-serif;
     background-color: var(--surface-base);
     color: var(--ink-primary);
     overflow-x: clip;
-    line-height: 1.7;
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     top: 0px !important;
     position: static !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), "Archivo", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.26;
   }
 }
 

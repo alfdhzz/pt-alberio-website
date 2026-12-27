@@ -51,7 +51,7 @@ export default function Hero() {
             PT. Alberio Pratama Abadi — Bekasi, Jawa Barat
           </p>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.02em] leading-[1.18] text-white mb-6">
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.01em] leading-[1.24] text-white mb-6">
             Produsen Mesin Roll Forming &amp; Jasa Cutting Laser Presisi
           </h1>
 

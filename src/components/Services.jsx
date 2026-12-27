@@ -25,7 +25,7 @@ export default function Services() {
         {/* Header */}
         <div className="max-w-2xl mb-14">
           <p className="text-sm font-semibold text-brand-red mb-2">Layanan Kami</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.015em] leading-[1.22] text-ink-primary">
+          <h2 className="text-3xl sm:text-4xl font-bold text-ink-primary">
             Layanan manufaktur mesin baja dari perancangan hingga purna jual
           </h2>
           <p className="text-ink-secondary text-base mt-3 leading-relaxed">

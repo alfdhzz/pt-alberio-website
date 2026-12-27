@@ -33,7 +33,7 @@ export default function About() {
           <div className="lg:col-span-7 space-y-6">
             <div>
               <p className="text-sm font-semibold text-brand-red mb-2">Tentang Perusahaan</p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.015em] leading-[1.22] text-ink-primary">
+              <h2 className="text-3xl sm:text-4xl font-bold text-ink-primary">
                 Manufaktur mesin baja yang mengutamakan presisi dan keandalan jangka panjang
               </h2>
             </div>

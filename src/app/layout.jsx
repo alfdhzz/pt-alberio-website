@@ -1,11 +1,18 @@
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Archivo, Source_Sans_3 } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 
-const jakarta = Plus_Jakarta_Sans({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-body',
   display: 'swap',
 });
 
@@ -31,7 +38,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={jakarta.variable} suppressHydrationWarning>
+    <html
+      lang="id"
+      className={`${archivo.variable} ${sourceSans.variable}`}
+      suppressHydrationWarning
+    >
       <body className="bg-surface-base text-ink-primary antialiased">
         {/* Initialize theme before paint to prevent flash */}
         <script

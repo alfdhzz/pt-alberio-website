@@ -8,7 +8,7 @@ export default function MachineList() {
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4">
             <p className="text-sm font-semibold text-brand-red mb-2">Rekam Jejak Produksi</p>
-            <h2 className="text-3xl font-bold tracking-[-0.015em] leading-[1.22] text-ink-primary">
+            <h2 className="text-3xl font-bold text-ink-primary">
               Mesin yang Pernah Kami Buat
             </h2>
             <p className="text-sm text-ink-secondary mt-3 leading-relaxed">

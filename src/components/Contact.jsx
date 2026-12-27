@@ -50,7 +50,7 @@ export default function Contact() {
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-xl">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-white">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
               Siap berdiskusi mengenai spesifikasi mesin pabrik Anda?
             </h2>
             <p className="text-sm sm:text-base text-slate-300 mt-2 leading-relaxed">
@@ -73,7 +73,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <div className="max-w-2xl mb-12">
           <p className="text-sm font-semibold text-brand-red mb-2">Kontak &amp; Kanal Resmi</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.015em] leading-[1.22] text-ink-primary">
+          <h2 className="text-3xl sm:text-4xl font-bold text-ink-primary">
             Hubungi Tim PT. Alberio Pratama Abadi
           </h2>
         </div>

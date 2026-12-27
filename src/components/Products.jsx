@@ -213,7 +213,7 @@ export default function Products() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-brand-red mb-2">Katalog Mesin &amp; Layanan</p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.015em] leading-[1.22] text-ink-primary">
+            <h2 className="text-3xl sm:text-4xl font-bold text-ink-primary">
               Daftar Mesin Roll Forming &amp; Fabrikasi Baja
             </h2>
             <p className="text-ink-secondary text-base mt-3 leading-relaxed">
